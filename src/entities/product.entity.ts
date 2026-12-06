@@ -1,4 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, DeleteDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, DeleteDateColumn, JoinColumn } from 'typeorm';
 import { Category } from './category.entity';
 
 @Entity()
@@ -21,7 +21,11 @@ export class Product { // Таблица товаров
   @Column({ type: 'int' })
   quantity: number;       // Количество товара
 
+  @Column() 
+  categoryId: string;     // Идентификатор категории
+
   @ManyToOne(() => Category, { nullable: false })
+  @JoinColumn({ name: 'categoryId' })
   category: Category;     // Категория товара
 
   @Column({ nullable: true })
